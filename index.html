@@ -29,25 +29,10 @@
     <section id="lab" class="lab-section section-shell">
       <div class="section-heading"><div><p class="eyebrow">02 / SYSTEM MAP</p><h2>Цифровая лаборатория</h2></div><p>Кликните по зоне объекта — справа появится сценарий, который можно показать работодателю.</p></div>
       <div class="lab-grid">
-        <div class="building-wrap" aria-label="Интерактивная схема строительного объекта">
-          <div class="building-label label-top">HQ / 05</div>
-          <svg class="building" viewBox="0 0 620 500" role="img" aria-labelledby="building-title building-desc">
-            <title id="building-title">Схема строительного объекта</title><desc id="building-desc">Пять интерактивных зон: управление, проектный отдел, администрация, склад и закупки.</desc>
-            <path class="ground" d="M48 420 306 472 580 397 335 353Z" />
-            <g class="structure">
-              <path class="roof" d="m81 169 242-82 235 61-247 86Z" /><path class="front" d="m81 169 230 65v174l-230-57Z" /><path class="side" d="m311 234 247-86v176l-247 84Z" />
-              <path class="line" d="m81 226 230 63 247-85M81 284l230 64 247-85M81 342l230 66 247-86" />
-              <path class="windows" d="m112 207 54 15v43l-54-15zm75 21 54 15v43l-54-15zm-75 49 54 15v43l-54-15zm75 21 54 15v43l-54-15z" />
-              <path class="windows-side" d="m346 237 50-18v45l-50 18zm71-25 50-18v45l-50 18zm71-25 42-15v45l-42 15zm-142 110 50-18v45l-50 18zm71-25 50-18v45l-50 18zm71-25 42-15v45l-42 15z" />
-              <path class="tower" d="m259 144 4-76 92-28 2 73z" /><path class="tower-window" d="m281 87 48-15v38l-48 15z" />
-            </g>
-            <g class="zone zone-hq" data-zone="project" role="button" tabindex="0" aria-label="Руководство — отчётность"><circle cx="310" cy="124" r="29" /><text x="310" y="129">HQ</text></g>
-            <g class="zone zone-admin" data-zone="document" role="button" tabindex="0" aria-label="Администрация — документооборот"><circle cx="154" cy="300" r="28" /><text x="154" y="305">01</text></g>
-            <g class="zone zone-project" data-zone="knowledge" role="button" tabindex="0" aria-label="Проектный отдел — техническая документация"><circle cx="243" cy="333" r="28" /><text x="243" y="338">02</text></g>
-            <g class="zone zone-stock" data-zone="estimate" role="button" tabindex="0" aria-label="Склад — учёт материалов"><circle cx="414" cy="335" r="28" /><text x="414" y="340">03</text></g>
-            <g class="zone zone-buy" data-zone="project" role="button" tabindex="0" aria-label="Закупки — обработка заявок"><circle cx="503" cy="283" r="28" /><text x="503" y="288">04</text></g>
-          </svg>
-          <div class="building-legend"><span><i class="legend-dot"></i> зона активна</span><span>наведите или нажмите</span></div><div class="zone-controls" aria-label="Зоны объекта"><button class="zone-control" data-zone="document">Администрация <span>документы</span></button><button class="zone-control" data-zone="knowledge">Проектный отдел <span>техдокументация</span></button><button class="zone-control" data-zone="estimate">Склад <span>материалы</span></button><button class="zone-control" data-zone="project">Руководство и закупки <span>отчётность</span></button></div>
+        <div class="building-wrap" aria-label="Интерактивная 3D-модель строительного объекта">
+          <div class="building-label label-top">HQ / 05 · 3D LAB</div>
+          <div id="building-canvas" class="building-canvas" role="img" aria-label="3D-модель цифровой лаборатории. Используйте кнопки зон ниже."></div>
+          <div class="building-legend"><span><i class="legend-dot"></i> зона активна</span><span>перетащите, чтобы осмотреть</span></div><div class="zone-controls" aria-label="Зоны объекта"><button class="zone-control" data-zone="document">Администрация <span>документы</span></button><button class="zone-control" data-zone="knowledge">Проектный отдел <span>техдокументация</span></button><button class="zone-control" data-zone="estimate">Склад <span>материалы</span></button><button class="zone-control" data-zone="project">Руководство и закупки <span>отчётность</span></button></div>
         </div>
         <aside class="module-panel" aria-live="polite">
           <div class="panel-kicker"><span id="module-code">01 / DOCUMENT AI</span><span class="panel-live">● LIVE SCENARIO</span></div>
