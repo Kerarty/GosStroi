@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Интерактивное резюме Ярослава — цифровая лаборатория AI для строительной организации." />
+  <title>Ярослав — Digital AI Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">Y</span><span>Yaroslav / AI Lab</span></a>
+    <nav aria-label="Основная навигация"><a href="#lab">Лаборатория</a><a href="#profile">Профиль</a><a href="#contact">Контакт</a></nav>
+    <a class="top-link" href="https://github.com/Kerarty" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> DIGITAL CONSTRUCTION / 2026</p>
+        <h1>Процессы.<br /><em>Не инструменты.</em></h1>
+        <p class="hero-lead">Интерактивное резюме о том, как игровое мышление и AI могут сделать строительную организацию прозрачнее, быстрее и понятнее.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#lab">Открыть лабораторию <span>↓</span></a><a class="text-link" href="#profile">Кто я →</a></div>
+        <div class="hero-note"><span>01</span><span>Нажмите на здание, чтобы увидеть сценарии автоматизации отделов</span></div>
+      </div>
+      <div class="hero-aside"><div class="signal-card"><span>LAB STATUS</span><strong>Concept ready</strong><i></i><small>Демонстрационный прототип<br />без подключения к данным предприятия</small></div><div class="coord">53°54' N<br />27°34' E</div></div>
+    </section>
+
+    <section id="lab" class="lab-section section-shell">
+      <div class="section-heading"><div><p class="eyebrow">02 / SYSTEM MAP</p><h2>Цифровая лаборатория</h2></div><p>Кликните по зоне объекта — справа появится сценарий, который можно показать работодателю.</p></div>
+      <div class="lab-grid">
+        <div class="building-wrap" aria-label="Интерактивная схема строительного объекта">
+          <div class="building-label label-top">HQ / 05</div>
+          <svg class="building" viewBox="0 0 620 500" role="img" aria-labelledby="building-title building-desc">
+            <title id="building-title">Схема строительного объекта</title><desc id="building-desc">Пять интерактивных зон: управление, проектный отдел, администрация, склад и закупки.</desc>
+            <path class="ground" d="M48 420 306 472 580 397 335 353Z" />
+            <g class="structure">
+              <path class="roof" d="m81 169 242-82 235 61-247 86Z" /><path class="front" d="m81 169 230 65v174l-230-57Z" /><path class="side" d="m311 234 247-86v176l-247 84Z" />
+              <path class="line" d="m81 226 230 63 247-85M81 284l230 64 247-85M81 342l230 66 247-86" />
+              <path class="windows" d="m112 207 54 15v43l-54-15zm75 21 54 15v43l-54-15zm-75 49 54 15v43l-54-15zm75 21 54 15v43l-54-15z" />
+              <path class="windows-side" d="m346 237 50-18v45l-50 18zm71-25 50-18v45l-50 18zm71-25 42-15v45l-42 15zm-142 110 50-18v45l-50 18zm71-25 50-18v45l-50 18zm71-25 42-15v45l-42 15z" />
+              <path class="tower" d="m259 144 4-76 92-28 2 73z" /><path class="tower-window" d="m281 87 48-15v38l-48 15z" />
+            </g>
+            <g class="zone zone-hq" data-zone="project" role="button" tabindex="0" aria-label="Руководство — отчётность"><circle cx="310" cy="124" r="29" /><text x="310" y="129">HQ</text></g>
+            <g class="zone zone-admin" data-zone="document" role="button" tabindex="0" aria-label="Администрация — документооборот"><circle cx="154" cy="300" r="28" /><text x="154" y="305">01</text></g>
+            <g class="zone zone-project" data-zone="knowledge" role="button" tabindex="0" aria-label="Проектный отдел — техническая документация"><circle cx="243" cy="333" r="28" /><text x="243" y="338">02</text></g>
+            <g class="zone zone-stock" data-zone="estimate" role="button" tabindex="0" aria-label="Склад — учёт материалов"><circle cx="414" cy="335" r="28" /><text x="414" y="340">03</text></g>
+            <g class="zone zone-buy" data-zone="project" role="button" tabindex="0" aria-label="Закупки — обработка заявок"><circle cx="503" cy="283" r="28" /><text x="503" y="288">04</text></g>
+          </svg>
+          <div class="building-legend"><span><i class="legend-dot"></i> зона активна</span><span>наведите или нажмите</span></div><div class="zone-controls" aria-label="Зоны объекта"><button class="zone-control" data-zone="document">Администрация <span>документы</span></button><button class="zone-control" data-zone="knowledge">Проектный отдел <span>техдокументация</span></button><button class="zone-control" data-zone="estimate">Склад <span>материалы</span></button><button class="zone-control" data-zone="project">Руководство и закупки <span>отчётность</span></button></div>
+        </div>
+        <aside class="module-panel" aria-live="polite">
+          <div class="panel-kicker"><span id="module-code">01 / DOCUMENT AI</span><span class="panel-live">● LIVE SCENARIO</span></div>
+          <h3 id="module-title">Документы без ручного поиска</h3><p id="module-desc">Система превращает технический PDF в понятную карту требований, источников и следующих действий.</p>
+          <div class="demo-window"><div class="window-bar"><span></span><span></span><span></span><b id="window-label">technical_requirements.pdf</b></div><div id="demo-content" class="demo-content"></div></div>
+          <div class="module-footer"><div><span class="muted">ПОКАЗЫВАЕТ</span><strong id="module-result">структуру документа</strong></div><button class="button button-dark" id="run-demo">Запустить сценарий <span>→</span></button></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="modules section-shell"><div class="section-heading"><div><p class="eyebrow">03 / MODULES</p><h2>Четыре точки приложения</h2></div><p>Не обещание автоматизации нормативов. Демонстрация того, как можно думать о данных и процессах.</p></div><div class="module-cards" id="module-cards"></div></section>
+
+    <section id="profile" class="profile section-shell"><div class="profile-intro"><p class="eyebrow">04 / PROFILE</p><h2>Игровое мышление<br />для серьёзных систем.</h2><p>Ярослав — геймдизайнер, который проектирует не только механики, но и целостные системы: от сценария и интерфейса до понятного результата для пользователя.</p><a class="text-link" href="https://github.com/Kerarty" target="_blank" rel="noreferrer">Смотреть проекты на GitHub ↗</a></div><div class="proof-list"><article><span>01</span><div><h3>Системное мышление</h3><p>Связываю пользовательский сценарий, данные и результат в одну работающую петлю.</p></div></article><article><span>02</span><div><h3>Интерактивные прототипы</h3><p>cv-belatra, playable ads и веб-проекты — опыт объяснять сложное через действие.</p></div></article><article><span>03</span><div><h3>Быстрый цикл проверки</h3><p>Собираю гипотезу, даю её попробовать и улучшаю по реальному поведению пользователя.</p></div></article></div></section>
+
+    <section id="contact" class="contact section-shell"><div><p class="eyebrow">05 / NEXT STEP</p><h2>Покажу не презентацию.<br /><em>Покажу сценарий.</em></h2></div><a class="contact-button" href="https://github.com/Kerarty" target="_blank" rel="noreferrer"><span>Открыть исходники</span><strong>↗</strong></a></section>
+  </main>
+  <footer class="footer section-shell"><span>YAROSLAV / DIGITAL AI LAB</span><span>Концепт подготовлен для демонстрации подхода</span><span>© 2026</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
