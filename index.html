@@ -24,6 +24,7 @@
   <main>
     <!-- Лист 1. Титульный -->
     <section class="sheet sheet-title" id="title" aria-labelledby="title-h">
+      <div class="underlay-blueprint" aria-hidden="true"></div>
       <div class="doc-frame">
         <div class="stamp stamp-enter" role="img" aria-label="Штамп: к рассмотрению">
           <b>К&nbsp;РАССМОТРЕНИЮ</b>
@@ -35,7 +36,7 @@
         <p class="title-role">Специалист по автоматизации и внедрению ИИ <span>с опытом в строительстве</span></p>
         <p class="title-lead">Резюме свёрстано как документация: объект экспертизы можно открыть и покрутить, опыт приведён к расценкам вакансии, каждое число в смете проверяется по открытому коду.</p>
         <div class="title-actions">
-          <a class="btn" href="#object">Открыть объект экспертизы</a>
+          <a class="btn btn-ink" href="#object">Открыть объект экспертизы</a>
           <a class="link-plain" href="https://t.me/Kerarty" target="_blank" rel="noreferrer">Telegram @Kerarty</a>
         </div>
 
@@ -101,12 +102,13 @@
               environment-image="neutral"
               interaction-prompt="none"
               ar-status="not-presenting">
-              <button class="hotspot" slot="hotspot-document" data-zone="document" data-position="-0.5m 0.18m 0.63m" aria-label="Зона 1 — приёмка проектной документации">01</button>
-              <button class="hotspot" slot="hotspot-estimate" data-zone="estimate" data-position="0.45m 0.62m 0.63m" aria-label="Зона 2 — отдел экспертизы смет">02</button>
-              <button class="hotspot" slot="hotspot-knowledge" data-zone="knowledge" data-position="1.05m 1m 0m" aria-label="Зона 3 — нормоконтроль и база ТНПА">03</button>
-              <button class="hotspot" slot="hotspot-project" data-zone="project" data-position="-0.25m 1.72m 0m" aria-label="Зона 4 — совещания и заключения">04</button>
+              <button class="hotspot" slot="hotspot-document" data-zone="document" data-position="-0.5m 0.18m 0.63m" data-name="Приёмка ПСД" aria-label="Зона 1 — приёмка проектной документации">01</button>
+              <button class="hotspot" slot="hotspot-estimate" data-zone="estimate" data-position="0.45m 0.62m 0.63m" data-name="Отдел смет" aria-label="Зона 2 — отдел экспертизы смет">02</button>
+              <button class="hotspot" slot="hotspot-knowledge" data-zone="knowledge" data-position="1.05m 1m 0m" data-name="Нормоконтроль" aria-label="Зона 3 — нормоконтроль и база ТНПА">03</button>
+              <button class="hotspot" slot="hotspot-project" data-zone="project" data-position="-0.25m 1.72m 0m" data-name="Совещания" aria-label="Зона 4 — совещания и заключения">04</button>
             </model-viewer>
-            <p class="draft-note">Зону можно выбрать и без 3D — в экспликации. Здание: клик и вращение.</p>
+            <div class="scan-beam" aria-hidden="true"></div>
+            <p class="draft-note">Зону можно выбрать и без 3D — в экспликации.</p>
             <div class="explication" role="group" aria-label="Экспликация зон объекта">
               <button class="zone-row" data-zone="document"><b>01</b><span>Приёмка ПСД<i>документооборот</i></span></button>
               <button class="zone-row" data-zone="estimate"><b>02</b><span>Отдел смет<i>сводные расчёты XLSX</i></span></button>
@@ -139,6 +141,10 @@
     <!-- Лист 3. Локальная смета -->
     <section class="sheet" id="smeta" aria-labelledby="smeta-h">
       <div class="doc-frame">
+        <div class="stamp stamp-blue" role="img" aria-label="Пометка: сверено с открытым кодом">
+          <b>СВЕРЕНО</b>
+          <span>с открытым кодом<br />КУ-ИИ-2026</span>
+        </div>
         <div class="sheet-head">
           <h2 id="smeta-h">Локальная смета № 1. Опыт, приведённый к расценкам</h2>
           <p>Расценки — разделы «Обязанности» и «Будет плюсом» вакансии. Количества проверяются по ссылкам на открытый код.</p>
