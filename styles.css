@@ -361,7 +361,7 @@ main { padding-top: 36px; }
 #building {
   width: 100%;
   flex: 1;
-  min-height: 430px;
+  min-height: 340px;
   touch-action: pan-y;
 }
 
@@ -500,40 +500,59 @@ main { padding-top: 36px; }
 }
 .rescan:hover { color: var(--red); }
 
-/* экспликация зон */
-.explication {
+/* генплан корпусов предприятия */
+.campus {
   position: relative;
   z-index: 3;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
+  gap: 8px;
   padding: 10px;
   border-top: 1px solid var(--ink);
   background: rgba(246, 244, 238, .94);
 }
-.zone-row {
+.korpus {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 9px 10px;
+  flex-direction: column;
+  padding: 0;
   border: 1px solid var(--line);
-  background: transparent;
+  background: var(--paper);
   text-align: left;
   cursor: pointer;
-  transition: border-color .15s, background .15s;
+  transition: border-color .15s, background .15s, transform .15s;
 }
-.zone-row b { font-family: var(--mono); font-size: 11px; color: var(--blue); }
-.zone-row span { font-size: 12px; font-weight: 700; line-height: 1.25; }
-.zone-row i {
+.korpus model-viewer {
+  width: 100%;
+  height: 104px;
+  --poster-color: transparent;
+  pointer-events: none;
+}
+.korpus-label {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 7px 9px 8px;
+  border-top: 1px solid var(--line);
+}
+.korpus-label b { font-family: var(--mono); font-size: 11px; color: var(--blue); }
+.korpus-label span { font-size: 11.5px; font-weight: 700; line-height: 1.25; }
+.korpus-label i {
   display: block;
   font-style: normal;
   font-weight: 400;
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--pencil);
 }
-.zone-row:hover { border-color: var(--blue); background: var(--blue-wash); }
-.zone-row.active { border-color: var(--red); background: var(--blue-wash); }
-.zone-row.active b { color: var(--red); }
+.korpus:hover { border-color: var(--blue); background: var(--blue-wash); transform: translateY(-2px); }
+.korpus.active { border-color: var(--red); background: var(--blue-wash); }
+.korpus.active b { color: var(--red); }
+.korpus.active .korpus-label { border-top-color: var(--red); }
+/* при скане генплана корпуса «фиксируются» вспышкой рамки */
+.draft-frame.scanning .korpus.hot-in { animation: korpus-fix 1.1s ease-out both; }
+@keyframes korpus-fix {
+  0%   { border-color: var(--red); background: var(--blue-wash); }
+  100% { border-color: var(--line); background: var(--paper); }
+}
 
 /* ведомость автоматизации (панель сценария) */
 .scenario {
@@ -766,8 +785,9 @@ main { padding-top: 36px; }
   .sheet-title .doc-frame { padding-top: 108px; }
   .title-actions { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 36px; }
   .inscription { display: block; overflow-x: auto; }
-  .explication { grid-template-columns: 1fr 1fr; }
-  .zone-row:last-child { grid-column: 1 / -1; }
+  .campus { grid-template-columns: 1fr 1fr; }
+  .korpus:last-child { grid-column: 1 / -1; }
+  .korpus model-viewer { height: 118px; }
   .marker { width: 76px; height: 76px; margin: -38px 0 0 -38px; }
   .marker .beam { height: 150px; }
   .marker .tag { display: none; }
@@ -789,7 +809,7 @@ main { padding-top: 36px; }
   .stamp-enter { animation: none; }
   .marker .beam { animation: none; }
   .jr.row-in { animation: none; }
-  .btn, .marker, .zone-row { transition: none; }
+  .btn, .marker, .korpus { transition: none; }
   #building { --autorotate-duration: 0s; }
   .scan-beam { display: none !important; }
   .journal-bar::after { animation: none; }

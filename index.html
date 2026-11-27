@@ -79,22 +79,22 @@
     <section class="sheet" id="object" aria-labelledby="object-h">
       <div class="doc-frame">
         <div class="sheet-head">
-          <h2 id="object-h">Графическая часть. Объект экспертизы</h2>
-          <p>Здание вращается. Нажмите на часть объекта или выберите зону в экспликации — камера подлетит, выноска зафиксирует отдел и откроется сценарий.</p>
+          <h2 id="object-h">Генплан предприятия</h2>
+          <p>Каждый корпус отвечает за свой отдел. Выберите корпус — камера подлетит, выноска зафиксирует его и откроется сценарий автоматизации.</p>
         </div>
         <div class="object-grid">
           <figure class="draft-frame">
-            <figcaption class="draft-label">СХЕМА М-02 · АВТОМАТИЗАЦИЯ · М 1:100</figcaption>
+            <figcaption class="draft-label">ГЕНПЛАН ПРЕДПРИЯТИЯ · СХЕМА ГП-01 · М 1:500</figcaption>
             <model-viewer
               id="building"
-              src="assets/models/building.glb"
-              alt="Интерактивная 3D-модель административного здания. Нажмите на часть здания или выберите зону в экспликации ниже — откроется сценарий автоматизации отдела."
+              src="assets/models/korpus-a.glb"
+              alt="Интерактивная 3D-модель корпуса предприятия. Корпус выбирается на генплане ниже — откроется сценарий автоматизации отдела."
               camera-controls
               auto-rotate
               rotation-per-second="14deg"
-              camera-orbit="80deg 70deg auto"
+              camera-orbit="80deg 66deg auto"
               field-of-view="30deg"
-              min-camera-orbit="auto 45deg auto"
+              min-camera-orbit="auto 40deg auto"
               max-camera-orbit="auto 100deg auto"
               shadow-intensity="1"
               shadow-softness="0.7"
@@ -102,20 +102,31 @@
               environment-image="neutral"
               interaction-prompt="none"
               ar-status="not-presenting">
-              <button class="marker marker--right" slot="hotspot-document" data-zone="document" data-position="0m 10m -15m" data-name="Административная часть" aria-label="Зона 1 — административная часть: документооборот"><span class="beam" aria-hidden="true"></span><span class="tag" aria-hidden="true">01 · Административная часть</span></button>
-              <button class="marker marker--left" slot="hotspot-techdoc" data-zone="techdoc" data-position="-40m 9m -72m" data-name="Проектная часть" aria-label="Зона 2 — проектная часть: техническая документация"><span class="beam" aria-hidden="true"></span><span class="tag" aria-hidden="true">02 · Проектная часть</span></button>
-              <button class="marker marker--right" slot="hotspot-warehouse" data-zone="warehouse" data-position="-40m 7m -45m" data-name="Склад" aria-label="Зона 3 — склад: учёт материалов"><span class="beam" aria-hidden="true"></span><span class="tag" aria-hidden="true">03 · Склад</span></button>
-              <button class="marker marker--right" slot="hotspot-management" data-zone="management" data-position="10.5m 35.2m -30.5m" data-name="Руководство" aria-label="Зона 4 — руководство: отчётность"><span class="beam" aria-hidden="true"></span><span class="tag" aria-hidden="true">04 · Руководство</span></button>
-              <button class="marker marker--left" slot="hotspot-purchases" data-zone="purchases" data-position="30m 8m -45m" data-name="Отдел закупок" aria-label="Зона 5 — отдел закупок: обработка заявок"><span class="beam" aria-hidden="true"></span><span class="tag" aria-hidden="true">05 · Отдел закупок</span></button>
+              <button class="marker marker--right active" slot="hotspot-beam" data-position="0m 10m 0m" data-name="КОРПУС А · Администрация" id="beam-marker" aria-hidden="true" tabindex="-1"><span class="beam" aria-hidden="true"></span><span class="tag" aria-hidden="true">КОРПУС А · АДМИНИСТРАЦИЯ</span></button>
             </model-viewer>
             <div class="scan-beam" aria-hidden="true"></div>
-            <p class="draft-note">Зону можно выбрать и без 3D — в экспликации.</p>
-            <div class="explication" role="group" aria-label="Экспликация зон объекта">
-              <button class="zone-row" data-zone="document"><b>01</b><span>Администрация<i>документооборот</i></span></button>
-              <button class="zone-row" data-zone="techdoc"><b>02</b><span>Проектная часть<i>техдокументация</i></span></button>
-              <button class="zone-row" data-zone="warehouse"><b>03</b><span>Склад<i>учёт материалов</i></span></button>
-              <button class="zone-row" data-zone="management"><b>04</b><span>Руководство<i>отчётность</i></span></button>
-              <button class="zone-row" data-zone="purchases"><b>05</b><span>Закупки<i>обработка заявок</i></span></button>
+            <p class="draft-note">Корпус можно выбрать и без 3D — на генплане ниже.</p>
+            <div class="campus" role="group" aria-label="Генплан корпусов предприятия">
+              <button class="korpus active" data-building="a" data-zone="document">
+                <model-viewer src="assets/models/korpus-a.glb" alt="" auto-rotate rotation-per-second="9deg" camera-orbit="50deg 72deg auto" field-of-view="30deg" shadow-intensity="0.6" exposure="1" environment-image="neutral" interaction-prompt="none" loading="lazy"></model-viewer>
+                <span class="korpus-label"><b>А</b><span>Администрация<i>документооборот</i></span></span>
+              </button>
+              <button class="korpus" data-building="b" data-zone="techdoc">
+                <model-viewer src="assets/models/korpus-b.glb" alt="" auto-rotate rotation-per-second="9deg" camera-orbit="55deg 58deg auto" field-of-view="30deg" shadow-intensity="0.6" exposure="1" environment-image="neutral" interaction-prompt="none" loading="lazy"></model-viewer>
+                <span class="korpus-label"><b>Б</b><span>Проектная часть<i>техдокументация</i></span></span>
+              </button>
+              <button class="korpus" data-building="c" data-zone="warehouse">
+                <model-viewer src="assets/models/korpus-c.glb" alt="" auto-rotate rotation-per-second="9deg" camera-orbit="50deg 72deg auto" field-of-view="30deg" shadow-intensity="0.6" exposure="1" environment-image="neutral" interaction-prompt="none" loading="lazy"></model-viewer>
+                <span class="korpus-label"><b>В</b><span>Склад<i>учёт материалов</i></span></span>
+              </button>
+              <button class="korpus" data-building="g" data-zone="management">
+                <model-viewer src="assets/models/korpus-g.glb" alt="" auto-rotate rotation-per-second="9deg" camera-orbit="35deg 72deg auto" field-of-view="30deg" shadow-intensity="0.6" exposure="1" environment-image="neutral" interaction-prompt="none" loading="lazy"></model-viewer>
+                <span class="korpus-label"><b>Г</b><span>Руководство<i>отчётность</i></span></span>
+              </button>
+              <button class="korpus" data-building="d" data-zone="purchases">
+                <model-viewer src="assets/models/korpus-d.glb" alt="" auto-rotate rotation-per-second="9deg" camera-orbit="50deg 72deg auto" field-of-view="30deg" shadow-intensity="0.6" exposure="1" environment-image="neutral" interaction-prompt="none" loading="lazy"></model-viewer>
+                <span class="korpus-label"><b>Д</b><span>Закупки<i>обработка заявок</i></span></span>
+              </button>
             </div>
           </figure>
           <aside class="scenario" aria-live="polite">
@@ -137,7 +148,7 @@
           </aside>
         </div>
       </div>
-      <footer class="sheet-tail"><span>КУ-ИИ-2026</span><span>Лист 2 из 5 · Объект экспертизы</span><span>Модель: 032zolotarev, CC-BY</span></footer>
+      <footer class="sheet-tail"><span>КУ-ИИ-2026</span><span>Лист 2 из 5 · Генплан предприятия</span><span>Модели: 032zolotarev, Kenney, Quaternius — CC0/CC-BY</span></footer>
     </section>
 
     <!-- Лист 3. Локальная смета -->
@@ -245,9 +256,9 @@
         </div>
         <div class="note-grid">
           <div class="note-text">
-            <p>Я геймдизайнер, который проектирует не механики, а процессы: где сценарий застревает, где данные не доходят до решения, где человек делает вручную то, что должна делать система. Это то же самое, что «изучать работу отделов и находить слабые места» — только прикладной инструмент у меня не чертёж, а работающий прототип.</p>
+            <p>Я проектирую процессы: смотрю, где сценарий застревает, где данные не доходят до решения, где человек делает вручную то, что должна делать система. Отдел открываю через его документы, а изменение показываю работающим прототипом, а не презентацией — «слабые места» видны сразу, как на чертеже.</p>
             <p>Шесть месяцев инженером-конструктором на МЭТЗ им. В. И. Козлова — это чтение и выпуск конструкторской документации по ЕСКД: чертежи, спецификации, регламенты предприятия. Строительная экспертиза работает с тем же материалом в другой терминологии, поэтому документация, сметы и ТНПА для меня — знакомая среда, а не новая.</p>
-            <p>Для этой вакансии я собрал комплект вместо презентации: здание выше — объект, смета — доказательная, сценарии автоматизации — про документацию, учёт и отчётность всего предприятия, от администрации до закупок. Каждый прототип я сдавал под конкретную предметную область и проверял на реальном пользователе.</p>
+            <p>Для этой вакансии я собрал комплект вместо презентации: генплан предприятия — объект, смета — доказательная, сценарии автоматизации — про документацию, учёт и отчётность всех отделов, от администрации до закупок. Каждый прототип я сдавал под конкретную предметную область и проверял на реальном пользователе.</p>
             <p>Ограничения LLM знаю не понаслышке: в своих кейсах показываю источник ответа, отделяю черновик агента от решения человека и не отправляю внутренние документы во внешние сервисы без разграничения доступа.</p>
           </div>
           <ol class="appendix" aria-label="Приложения к записке">
@@ -291,7 +302,7 @@
 
   <footer class="colophon">
     <span>Комплект КУ-ИИ-2026 · 5 листов</span>
-    <span>3D-модель: «Government Building No. 3 — Tiny Yerevan» © 032zolotarev, CC-BY (Sketchfab) · Шрифты PT, ParaType</span>
+    <span>3D-модели: «Tiny Yerevan» © 032zolotarev (CC-BY, Sketchfab) · Kenney, Quaternius (CC0, poly.pizza) · Шрифты PT, ParaType</span>
     <span>HTML + CSS + JS без фреймворков, коммит за коммитом</span>
   </footer>
 
