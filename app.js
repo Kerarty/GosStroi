@@ -1,12 +1,139 @@
-const modules={document:{code:'01 / DOCUMENT AI',title:'Документы без ручного поиска',desc:'Система превращает технический PDF в понятную карту требований, источников и следующих действий.',file:'technical_requirements.pdf',result:'структуру документа',kind:'document'},estimate:{code:'02 / ESTIMATE AI',title:'Смета под контролем',desc:'Демонстрация проверки качества данных в XLSX: позиции, группировки, пропущенные поля и арифметика.',file:'materials_estimate.xlsx',result:'3 несоответствия',kind:'estimate'},project:{code:'03 / PROJECT AI',title:'Проектный отдел в одном контуре',desc:'Протокол встречи превращается в список задач, ответственных и следующий отчёт о ходе работ.',file:'meeting_17-06.docx',result:'7 задач выделено',kind:'project'},knowledge:{code:'04 / KNOWLEDGE AI',title:'Ответы из общей базы',desc:'Сотрудник задаёт вопрос обычным языком и получает ответ со ссылкой на конкретный внутренний источник.',file:'knowledge_base / search',result:'2 источника найдено',kind:'knowledge'}};
-const sceneHost=document.getElementById('building-canvas');
-sceneHost.innerHTML='<div class="scene-3d" aria-hidden="true"><div class="scene-ground"></div><div class="building-3d"><div class="face front-face"><i class="window w1"></i><i class="window w2"></i><i class="window w3"></i><i class="window w4"></i></div><div class="face side-face"><i class="window w5"></i><i class="window w6"></i><i class="window w7"></i></div><div class="roof-3d"></div><div class="tower-3d"><i class="window tower-window"></i></div><button class="model-zone zone-document" data-zone="document" aria-label="Администрация — документооборот">01</button><button class="model-zone zone-knowledge" data-zone="knowledge" aria-label="Проектный отдел — техническая документация">02</button><button class="model-zone zone-estimate" data-zone="estimate" aria-label="Склад — учёт материалов">03</button><button class="model-zone zone-project" data-zone="project" aria-label="Руководство — отчётность">HQ</button></div></div>';
-const demo={document:[['Тип документа','Технические требования'],['Разделы распознаны','12 / 12'],['Требования найдены','18']],estimate:[['Строк обработано','148'],['Пропущены поля','2'],['Арифметика','1 расхождение']],project:[['Протокол разобран','17.06.2026'],['Задач выделено','7'],['Ответственные','4 участника']],knowledge:[['Запрос','Как согласовать изменение?'],['Релевантность','94%'],['Источники','Регламент 4.2 · Приказ 18']]};
-const cards=document.getElementById('module-cards');const content=document.getElementById('demo-content');let current='document';
-Object.entries(modules).forEach(([key,m])=>{const card=document.createElement('article');card.className='module-card';card.innerHTML=`<span class="num">${m.code.slice(0,2)}</span><h3>${m.title}</h3><p>${m.desc}</p>`;card.addEventListener('click',()=>selectModule(key));cards.appendChild(card)});
-function renderDemo(kind,loading=false){if(loading){content.innerHTML='<div class="scan-line"></div><div class="scan-line"></div><div class="scan-line"></div>';return}content.innerHTML=demo[kind].map(row=>`<div class="result-line"><span>${row[0]}</span><b>${row[1]}</b></div>`).join('')}
-function selectModule(key){current=key;const m=modules[key];document.getElementById('module-code').textContent=m.code;document.getElementById('module-title').textContent=m.title;document.getElementById('module-desc').textContent=m.desc;document.getElementById('window-label').textContent=m.file;document.getElementById('module-result').textContent=m.result;document.querySelectorAll('[data-zone]').forEach(z=>z.classList.toggle('active',z.dataset.zone===key));renderDemo(m.kind)}
-function activateZone(key){selectModule(key);document.querySelector('.module-panel').scrollIntoView({behavior:'smooth',block:'center'})}
-document.querySelectorAll('[data-zone]').forEach(zone=>{zone.addEventListener('click',()=>activateZone(zone.dataset.zone));zone.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();activateZone(zone.dataset.zone)}})});
-document.getElementById('run-demo').addEventListener('click',e=>{const button=e.currentTarget;button.disabled=true;button.innerHTML='Обработка…';renderDemo(modules[current].kind,true);setTimeout(()=>{renderDemo(modules[current].kind);button.disabled=false;button.innerHTML='Запустить снова <span>↻</span>'},850)});
-selectModule('document');
+/* ============================================================
+   КУ-ИИ-2026 · логика комплекта
+   — 3D-объект экспертизы (model-viewer) и горячие точки зон
+   — ведомость автоматизации: выбор зоны и прогон сценария
+   ============================================================ */
+
+/* ---------- данные зон: отделы объекта экспертизы ---------- */
+
+const zones = {
+  document: {
+    code: "ВЕДОМОСТЬ АВТОМАТИЗАЦИИ · ЗОНА 01",
+    title: "Приёмка ПСД без ручной сверки",
+    desc: "LLM-агент раскладывает том проекта, сверяет комплектность с регламентом и готовит акт приёмки.",
+    file: "том_01_архитектура.pdf",
+    rows: [
+      ["Разделы распознаны (PyPDF2 + LLM)", "12 из 12"],
+      ["Замечания по комплектности", "3"],
+      ["Проект акта приёмки", "готов"],
+    ],
+    result: "замечания сведены в акт",
+  },
+  estimate: {
+    code: "ВЕДОМОСТЬ АВТОМАТИЗАЦИИ · ЗОНА 02",
+    title: "Смета под контролем цифр",
+    desc: "openpyxl и pandas прогоняют сводный сметный расчёт: объёмы, расценки, арифметика итогов.",
+    file: "сводный_сметный_расчёт.xlsx",
+    rows: [
+      ["Строк проверено (openpyxl)", "148"],
+      ["Расхождения объёмов", "2"],
+      ["Поправки к арифметике итогов", "1"],
+    ],
+    result: "3 несоответствия в ведомости",
+  },
+  knowledge: {
+    code: "ВЕДОМОСТЬ АВТОМАТИЗАЦИИ · ЗОНА 03",
+    title: "Ответы со ссылкой на пункт",
+    desc: "Нормоконтролёр спрашивает обычным языком — агент находит пункт в базе ТНПА и показывает источник.",
+    file: "база ТНПА · поиск",
+    rows: [
+      ["Запрос «замена узла — какой пункт?»", "принят"],
+      ["Найдено", "СНБ 5.07.01-13 · ТКП 45-2.01"],
+      ["Релевантность ответа", "94%"],
+    ],
+    result: "ответ со ссылкой на пункт",
+  },
+  project: {
+    code: "ВЕДОМОСТЬ АВТОМАТИЗАЦИИ · ЗОНА 04",
+    title: "Протокол превращается в задачи",
+    desc: "python-docx разбирает протокол совещания и собирает проект заключения с задачами и сроками.",
+    file: "протокол_совещания.docx",
+    rows: [
+      ["Протокол разобран (python-docx)", "17.06.2026"],
+      ["Задач выделено", "7"],
+      ["Ответственных", "4"],
+    ],
+    result: "7 задач, 4 ответственных",
+  },
+};
+
+const building = document.getElementById("building");
+const rowsBox = document.getElementById("journal-rows");
+const runBtn = document.getElementById("run-scenario");
+let current = "document";
+
+/* ---------- выбор зоны ---------- */
+
+function renderRows(zone, processing = false) {
+  rowsBox.innerHTML = zone.rows
+    .map(([dt, dd], i) => {
+      const value = processing ? "···" : dd;
+      const cls = processing ? "jr processing" : "jr row-in";
+      const delay = processing ? "" : ` style="animation-delay:${i * 0.13}s"`;
+      return `<div class="${cls}"${delay}><dt>${dt}</dt><dd>${value}</dd></div>`;
+    })
+    .join("");
+}
+
+function selectZone(key) {
+  current = key;
+  const z = zones[key];
+  document.getElementById("scenario-code").textContent = z.code;
+  document.getElementById("scenario-title").textContent = z.title;
+  document.getElementById("scenario-desc").textContent = z.desc;
+  document.getElementById("journal-file").textContent = z.file;
+  document.getElementById("scenario-result").textContent = z.result;
+  document.querySelectorAll("[data-zone]").forEach((el) => {
+    el.classList.toggle("active", el.dataset.zone === key);
+  });
+  renderRows(z);
+  runBtn.textContent = "Прогнать сценарий";
+
+  /* на время изучения зоны останавливаем вращение, потом возвращаем */
+  if (building && building.autoRotate !== undefined) {
+    building.autoRotate = false;
+    clearTimeout(selectZone._resume);
+    selectZone._resume = setTimeout(() => { building.autoRotate = true; }, 10000);
+  }
+}
+
+/* горячие точки на модели + экспликация внизу чертежа */
+document.querySelectorAll("[data-zone]").forEach((el) => {
+  el.addEventListener("click", () => selectZone(el.dataset.zone));
+});
+
+/* ---------- прогон сценария ---------- */
+
+runBtn.addEventListener("click", () => {
+  const z = zones[current];
+  runBtn.disabled = true;
+  runBtn.textContent = "Обработка…";
+  renderRows(z, true);
+  z.rows.forEach((row, i) => {
+    setTimeout(() => {
+      const target = rowsBox.children[i];
+      if (!target) return;
+      target.classList.remove("processing");
+      target.classList.add("row-in");
+      target.innerHTML = `<dt>${row[0]}</dt><dd>${row[1]}</dd>`;
+    }, 420 + i * 360);
+  });
+  setTimeout(() => {
+    runBtn.disabled = false;
+    runBtn.textContent = "Прогнать снова";
+  }, 420 + z.rows.length * 360);
+});
+
+/* выноски привязаны к координатам модели (GLB): начало — у земли
+   по центру, габарит 2.04 × 1.68 × 1.24; 01 — вход, 02 — фасад 2 этажа,
+   03 — торец, 04 — крыша */
+
+/* если WebGL недоступен — чертёж остаётся работать через экспликацию */
+building.addEventListener("error", () => {
+  building.hidden = true;
+  document.querySelector(".draft-note").textContent =
+    "3D недоступен в этом браузере — зоны выбираются в экспликации ниже.";
+});
+
+/* ---------- старт: зона 01 по умолчанию ---------- */
+selectZone("document");
