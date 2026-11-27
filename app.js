@@ -31,7 +31,7 @@ const buildings = {
   },
   d: {
     src: "assets/models/korpus-d.glb",
-    orbit: "50deg 70deg auto",
+    orbit: "35deg 62deg auto",
     label: "КОРПУС Д · ЗАКУПКИ",
   },
 };
@@ -107,7 +107,6 @@ const zones = {
 };
 
 const building = document.getElementById("building");
-const beamMarker = document.getElementById("beam-marker");
 const rowsBox = document.getElementById("journal-rows");
 const runBtn = document.getElementById("run-scenario");
 const draftFrame = document.querySelector(".draft-frame");
@@ -142,9 +141,6 @@ function selectZone(key, userAction = true) {
     el.classList.toggle("active", el.dataset.zone === key);
   });
 
-  beamMarker.dataset.name = b.label;
-  beamMarker.querySelector(".tag").textContent = b.label;
-
   /* корпус подставляется в главный макет, если он ещё не там */
   if (building.getAttribute("src") !== b.src) {
     building.setAttribute("src", b.src);
@@ -165,15 +161,6 @@ document.querySelectorAll(".korpus").forEach((el) => {
   el.addEventListener("click", () => selectZone(el.dataset.zone));
 });
 
-/* ---------- световой столб над корпусом: по габаритам модели ---------- */
-
-function placeBeam() {
-  let t, d;
-  try { t = building.getCameraTarget(); d = building.getDimensions(); } catch { t = null; }
-  if (!t || !d || !d.y) return;
-  beamMarker.dataset.position = `${t.x.toFixed(2)}m ${(t.y + d.y / 2 + 0.25).toFixed(2)}m ${t.z.toFixed(2)}m`;
-}
-building.addEventListener("load", placeBeam);
 
 /* ---------- прогон сценария ---------- */
 

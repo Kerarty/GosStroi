@@ -377,71 +377,6 @@ main { padding-top: 36px; }
   color: var(--pencil);
 }
 
-/* невидимые hit-зоны на модели: клик по зданию без точек.
-   при наведении и выборе зоны — световой столб и чертёжная выноска */
-.marker {
-  position: relative;
-  width: 96px;
-  height: 96px;
-  margin: -48px 0 0 -48px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  padding: 0;
-  cursor: pointer;
-}
-.marker .beam {
-  position: absolute;
-  left: 50%;
-  bottom: 50%;
-  width: 3px;
-  height: 190px;
-  transform: translateX(-50%);
-  background: linear-gradient(to top, var(--red), rgba(178, 58, 46, 0));
-  mix-blend-mode: multiply;
-  opacity: 0;
-  transition: opacity .3s;
-  pointer-events: none;
-}
-.marker .tag {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  left: calc(50% + 30px);
-  padding: 5px 10px;
-  background: var(--paper);
-  border: 1.5px solid var(--red);
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .05em;
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity .2s;
-  pointer-events: none;
-}
-/* линия-лидер от точки к подписи */
-.marker .tag::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: 100%;
-  width: 34px;
-  height: 1.5px;
-  background: var(--red);
-}
-.marker--left .tag { left: auto; right: calc(50% + 30px); }
-.marker--left .tag::before { right: auto; left: 100%; }
-.marker:hover .tag,
-.marker:focus-visible .tag,
-.marker.active .tag { opacity: 1; }
-.marker:hover .beam,
-.marker.active .beam { opacity: .75; animation: beam-pulse 1.8s ease-in-out infinite; }
-.marker.active .tag { border-color: var(--red); box-shadow: 2px 2px 0 rgba(178, 58, 46, .25); }
-@keyframes beam-pulse {
-  0%, 100% { opacity: .55; }
-  50%      { opacity: .9; }
-}
 
 /* ---------- момент: лазерное сканирование объекта ---------- */
 
@@ -466,28 +401,8 @@ main { padding-top: 36px; }
   86%  { opacity: 1; }
   100% { top: 74%; opacity: 0; }
 }
-/* до фиксации зоны скрыты, луч их «проявляет» подписями */
-.draft-frame.scanning .marker .tag {
-  opacity: 0;
-  transition: none;
-}
-.draft-frame.scanning .marker.hot-in .tag {
-  animation: hot-flash 1.4s ease-out both;
-}
-@keyframes hot-flash {
-  0%   { opacity: 0; transform: translateY(6px); }
-  22%  { opacity: 1; transform: none; }
-  78%  { opacity: 1; }
-  100% { opacity: 0; }
-}
-.draft-frame.scanning .marker.hot-in .beam {
-  opacity: .6;
-  transition: opacity .3s;
-}
-@keyframes hot-fix {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: none; }
-}
+/* при скане подпись статуса подсвечивается */
+.draft-frame.scanning .draft-note { color: var(--blue); font-family: var(--mono); letter-spacing: .06em; }
 .draft-frame.scanning .draft-note { color: var(--blue); font-family: var(--mono); letter-spacing: .06em; }
 .rescan {
   padding: 0;
@@ -788,12 +703,8 @@ main { padding-top: 36px; }
   .campus { grid-template-columns: 1fr 1fr; }
   .korpus:last-child { grid-column: 1 / -1; }
   .korpus model-viewer { height: 118px; }
-  .marker { width: 76px; height: 76px; margin: -38px 0 0 -38px; }
-  .marker .beam { height: 150px; }
-  .marker .tag { display: none; }
   .draft-frame { min-height: 420px; }
   #building { min-height: 340px; }
-  .marker .tag { left: calc(50% + 24px); }
   .scenario-foot { flex-direction: column; align-items: stretch; }
   .scenario-foot .btn { width: 100%; }
   .smeta-table { display: block; overflow-x: auto; font-size: 12.5px; }
@@ -807,9 +718,8 @@ main { padding-top: 36px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .stamp-enter { animation: none; }
-  .marker .beam { animation: none; }
   .jr.row-in { animation: none; }
-  .btn, .marker, .korpus { transition: none; }
+  .btn, .korpus { transition: none; }
   #building { --autorotate-duration: 0s; }
   .scan-beam { display: none !important; }
   .journal-bar::after { animation: none; }
