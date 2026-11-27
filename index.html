@@ -80,7 +80,7 @@
       <div class="doc-frame">
         <div class="sheet-head">
           <h2 id="object-h">Графическая часть. Объект экспертизы</h2>
-          <p>Административное здание в центре чертежа вращается. Метки на модели и экспликация ниже открывают сценарий автоматизации отдела.</p>
+          <p>Здание вращается. Нажмите на часть объекта или выберите зону в экспликации — камера подлетит, выноска зафиксирует отдел и откроется сценарий.</p>
         </div>
         <div class="object-grid">
           <figure class="draft-frame">
@@ -88,7 +88,7 @@
             <model-viewer
               id="building"
               src="assets/models/building.glb"
-              alt="Интерактивная 3D-модель административного здания. Зоны автоматизации отмечены кнопками-выносками с номерами."
+              alt="Интерактивная 3D-модель административного здания. Нажмите на часть здания или выберите зону в экспликации ниже — откроется сценарий автоматизации отдела."
               camera-controls
               auto-rotate
               rotation-per-second="14deg"
@@ -102,34 +102,36 @@
               environment-image="neutral"
               interaction-prompt="none"
               ar-status="not-presenting">
-              <button class="hotspot" slot="hotspot-document" data-zone="document" data-position="0m 10m -15m" data-name="Приёмка ПСД" aria-label="Зона 1 — приёмка проектной документации">01</button>
-              <button class="hotspot" slot="hotspot-estimate" data-zone="estimate" data-position="-40m 7m -45m" data-name="Отдел смет" aria-label="Зона 2 — отдел экспертизы смет">02</button>
-              <button class="hotspot" slot="hotspot-knowledge" data-zone="knowledge" data-position="-40m 9m -72m" data-name="Нормоконтроль" aria-label="Зона 3 — нормоконтроль и база ТНПА">03</button>
-              <button class="hotspot" slot="hotspot-project" data-zone="project" data-position="10.5m 35.2m -30.5m" data-name="Совещания" aria-label="Зона 4 — совещания и заключения">04</button>
+              <button class="marker marker--right" slot="hotspot-document" data-zone="document" data-position="0m 10m -15m" data-name="Административная часть" aria-label="Зона 1 — административная часть: документооборот"><span class="beam" aria-hidden="true"></span><span class="tag" aria-hidden="true">01 · Административная часть</span></button>
+              <button class="marker marker--left" slot="hotspot-techdoc" data-zone="techdoc" data-position="-40m 9m -72m" data-name="Проектная часть" aria-label="Зона 2 — проектная часть: техническая документация"><span class="beam" aria-hidden="true"></span><span class="tag" aria-hidden="true">02 · Проектная часть</span></button>
+              <button class="marker marker--right" slot="hotspot-warehouse" data-zone="warehouse" data-position="-40m 7m -45m" data-name="Склад" aria-label="Зона 3 — склад: учёт материалов"><span class="beam" aria-hidden="true"></span><span class="tag" aria-hidden="true">03 · Склад</span></button>
+              <button class="marker marker--right" slot="hotspot-management" data-zone="management" data-position="10.5m 35.2m -30.5m" data-name="Руководство" aria-label="Зона 4 — руководство: отчётность"><span class="beam" aria-hidden="true"></span><span class="tag" aria-hidden="true">04 · Руководство</span></button>
+              <button class="marker marker--left" slot="hotspot-purchases" data-zone="purchases" data-position="30m 8m -45m" data-name="Отдел закупок" aria-label="Зона 5 — отдел закупок: обработка заявок"><span class="beam" aria-hidden="true"></span><span class="tag" aria-hidden="true">05 · Отдел закупок</span></button>
             </model-viewer>
             <div class="scan-beam" aria-hidden="true"></div>
             <p class="draft-note">Зону можно выбрать и без 3D — в экспликации.</p>
             <div class="explication" role="group" aria-label="Экспликация зон объекта">
-              <button class="zone-row" data-zone="document"><b>01</b><span>Приёмка ПСД<i>документооборот</i></span></button>
-              <button class="zone-row" data-zone="estimate"><b>02</b><span>Отдел смет<i>сводные расчёты XLSX</i></span></button>
-              <button class="zone-row" data-zone="knowledge"><b>03</b><span>Нормоконтроль<i>база ТНПА и регламенты</i></span></button>
-              <button class="zone-row" data-zone="project"><b>04</b><span>Совещания<i>протоколы и заключения</i></span></button>
+              <button class="zone-row" data-zone="document"><b>01</b><span>Администрация<i>документооборот</i></span></button>
+              <button class="zone-row" data-zone="techdoc"><b>02</b><span>Проектная часть<i>техдокументация</i></span></button>
+              <button class="zone-row" data-zone="warehouse"><b>03</b><span>Склад<i>учёт материалов</i></span></button>
+              <button class="zone-row" data-zone="management"><b>04</b><span>Руководство<i>отчётность</i></span></button>
+              <button class="zone-row" data-zone="purchases"><b>05</b><span>Закупки<i>обработка заявок</i></span></button>
             </div>
           </figure>
           <aside class="scenario" aria-live="polite">
             <p class="scenario-kicker"><span id="scenario-code">ВЕДОМОСТЬ АВТОМАТИЗАЦИИ · ЗОНА 01</span></p>
-            <h3 id="scenario-title">Приёмка ПСД без ручной сверки</h3>
-            <p id="scenario-desc">LLM-агент раскладывает том проекта и сверяет комплектность с регламентом приёмки.</p>
+            <h3 id="scenario-title">Документооборот без ручной сверки</h3>
+            <p id="scenario-desc">Административная часть: LLM-агент регистрирует входящие, раскладывает по поручениям и готовит резолюции.</p>
             <div class="journal">
-              <p class="journal-bar" id="journal-file">том_01_архитектура.pdf</p>
+              <p class="journal-bar" id="journal-file">входящие_документы.pdf</p>
               <dl id="journal-rows">
-                <div class="jr"><dt>Разделы распознаны (PyPDF2 + LLM)</dt><dd>12 из 12</dd></div>
-                <div class="jr"><dt>Замечания по комплектности</dt><dd>3</dd></div>
-                <div class="jr"><dt>Проект акта приёмки</dt><dd>готов</dd></div>
+                <div class="jr"><dt>Входящие распознаны (OCR + LLM)</dt><dd>12 из 12</dd></div>
+                <div class="jr"><dt>Поручения распределены</dt><dd>9</dd></div>
+                <div class="jr"><dt>Проект резолюции</dt><dd>готов</dd></div>
               </dl>
             </div>
             <div class="scenario-foot">
-              <p><span>Результат внедрения</span><strong id="scenario-result">замечания сведены в акт</strong></p>
+              <p><span>Результат внедрения</span><strong id="scenario-result">документооборот без ручной сверки</strong></p>
               <button class="btn" id="run-scenario">Прогнать сценарий</button>
             </div>
           </aside>
@@ -156,61 +158,79 @@
           <tbody>
             <tr>
               <td>1</td>
+              <td>Конструкторская документация: 6 месяцев инженером-конструктором на МЭТЗ им. В. И. Козлова — чертежи, спецификации, ЕСКД, регламенты предприятия</td>
+              <td>мес.</td><td>6</td>
+              <td>подтверждается по запросу</td>
+            </tr>
+            <tr>
+              <td>2</td>
               <td>Автоматизация процессов с ИИ: конструктор workflow «вебхуки → ИИ-агент → SQL → WMS → Telegram» с прогоном сценария</td>
               <td>кейс</td><td>1</td>
               <td><a href="https://github.com/Kerarty/cv-plastontim" target="_blank" rel="noreferrer">cv-plastontim</a></td>
             </tr>
             <tr>
-              <td>2</td>
+              <td>3</td>
               <td>Сбор и документирование требований по нечётким вводным: интервью → реестр → SRS → приёмка поставки</td>
               <td>кейс</td><td>1</td>
               <td><a href="https://github.com/Kerarty/cv-belgazprombank" target="_blank" rel="noreferrer">cv-belgazprombank</a></td>
             </tr>
             <tr>
-              <td>3</td>
+              <td>4</td>
               <td>Базы данных: SQL-консоль и Swagger-контракт в дашборде отдела; курсовой проект на MySQL с DAO-слоем</td>
               <td>кейс</td><td>2</td>
               <td><a href="https://github.com/Kerarty/cv-mark-formelle" target="_blank" rel="noreferrer">cv-mark-formelle</a></td>
             </tr>
             <tr>
-              <td>4</td>
-              <td>Python: REST-клиент мониторинга HSM-датчиков, интеграция внешнего API</td>
-              <td>проект</td><td>1</td>
-              <td><a href="https://github.com/Kerarty/hsm-qa-scripts" target="_blank" rel="noreferrer">hsm-qa-scripts</a></td>
+              <td>5</td>
+              <td>Python и обработка файлов (xlsx, doc, pdf): pandas, openpyxl, python-docx, PyPDF2 — REST-клиент мониторинга HSM и сценарии этого комплекта</td>
+              <td>проект</td><td>2</td>
+              <td><a href="https://github.com/Kerarty/hsm-qa-scripts" target="_blank" rel="noreferrer">hsm-qa-scripts</a> · лист 2</td>
             </tr>
             <tr>
-              <td>5</td>
-              <td>ИИ-агенты: агент собирает досье на кандидата прямо на странице резюме</td>
+              <td>6</td>
+              <td>ИИ-агенты и ограничения LLM: агент собирает досье, каждый ответ — с источником; приватность и разграничение доступа</td>
               <td>кейс</td><td>1</td>
               <td><a href="https://github.com/Kerarty/cv-zhuk" target="_blank" rel="noreferrer">cv-zhuk</a></td>
             </tr>
             <tr>
-              <td>6</td>
+              <td>7</td>
+              <td>Локальные LLM-стеки: Open WebUI, LangFlow, llama.cpp — контур без отправки данных во внешние API</td>
+              <td>контур</td><td>1</td>
+              <td>подтверждается на собеседовании</td>
+            </tr>
+            <tr>
+              <td>8</td>
               <td>HTML, CSS, JS: playable-реклама — игра в одном файле 472 КБ; SDK с адаптерами под 13 рекламных сетей</td>
               <td>проект</td><td>2</td>
               <td><a href="https://github.com/Kerarty/playble-ads" target="_blank" rel="noreferrer">playble-ads</a> · <a href="https://github.com/Kerarty/playable-ad-mob-rush" target="_blank" rel="noreferrer">playable-ad-mob-rush</a></td>
             </tr>
             <tr>
-              <td>7</td>
+              <td>9</td>
               <td>Языки программирования: Unity 6 (C#) — головоломка о времени с 26 автотестами; Java — учебные лабораторные</td>
               <td>проект</td><td>2</td>
               <td><a href="https://github.com/Kerarty/echoloop-playble" target="_blank" rel="noreferrer">echoloop-playble</a></td>
             </tr>
             <tr>
-              <td>8</td>
-              <td>Git и CI/CD: 37 репозиториев, GitHub Actions, автодеплой Pages этого комплекта</td>
+              <td>10</td>
+              <td>Администрирование Linux: CI/CD этого комплекта выполняется на Ubuntu-runner GitHub Actions, автодеплой Pages</td>
+              <td>процесс</td><td>1</td>
+              <td><a href="https://github.com/Kerarty/GosStroi/blob/master/.github/workflows/pages.yml" target="_blank" rel="noreferrer">pages.yml</a></td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>Git и CI/CD: 37 публичных репозиториев, истории коммитов и рабочие процессы открыты для проверки</td>
               <td>реп.</td><td>37</td>
               <td><a href="https://github.com/Kerarty" target="_blank" rel="noreferrer">github.com/Kerarty</a></td>
             </tr>
             <tr>
-              <td>9</td>
-              <td>Объяснение сложного простым языком: интерактивные отклики, где нетехнический заказчик сам проходит сценарий</td>
+              <td>12</td>
+              <td>Объяснение сложного простым языком и обучение: интерактивные отклики, где нетехнический заказчик сам проходит сценарий</td>
               <td>шт.</td><td>12</td>
               <td><a href="https://github.com/Kerarty" target="_blank" rel="noreferrer">профиль GitHub</a></td>
             </tr>
           </tbody>
           <tfoot>
-            <tr><td colspan="3">Итого по смете</td><td colspan="2">расценки вакансии закрыты позициями 1–9</td></tr>
+            <tr><td colspan="3">Итого по смете</td><td colspan="2">расценки вакансии закрыты позициями 1–12</td></tr>
           </tfoot>
         </table>
       </div>
@@ -226,7 +246,8 @@
         <div class="note-grid">
           <div class="note-text">
             <p>Я геймдизайнер, который проектирует не механики, а процессы: где сценарий застревает, где данные не доходят до решения, где человек делает вручную то, что должна делать система. Это то же самое, что «изучать работу отделов и находить слабые места» — только прикладной инструмент у меня не чертёж, а работающий прототип.</p>
-            <p>Для этой вакансии я собрал комплект вместо презентации: здание выше — объект, смета — доказательная, сценарии автоматизации — про документацию, сметы и регламенты, с которыми работает экспертиза. Каждый прототип я сдавал под конкретную предметную область и проверял на реальном пользователе.</p>
+            <p>Шесть месяцев инженером-конструктором на МЭТЗ им. В. И. Козлова — это чтение и выпуск конструкторской документации по ЕСКД: чертежи, спецификации, регламенты предприятия. Строительная экспертиза работает с тем же материалом в другой терминологии, поэтому документация, сметы и ТНПА для меня — знакомая среда, а не новая.</p>
+            <p>Для этой вакансии я собрал комплект вместо презентации: здание выше — объект, смета — доказательная, сценарии автоматизации — про документацию, учёт и отчётность всего предприятия, от администрации до закупок. Каждый прототип я сдавал под конкретную предметную область и проверял на реальном пользователе.</p>
             <p>Ограничения LLM знаю не понаслышке: в своих кейсах показываю источник ответа, отделяю черновик агента от решения человека и не отправляю внутренние документы во внешние сервисы без разграничения доступа.</p>
           </div>
           <ol class="appendix" aria-label="Приложения к записке">

@@ -377,55 +377,70 @@ main { padding-top: 36px; }
   color: var(--pencil);
 }
 
-/* выноски-горячие точки на модели */
-.hotspot {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  margin: -18px 0 0 -18px;
+/* невидимые hit-зоны на модели: клик по зданию без точек.
+   при наведении и выборе зоны — световой столб и чертёжная выноска */
+.marker {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border: 0;
   border-radius: 50%;
-  border: 2px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
+  background: transparent;
+  padding: 0;
   cursor: pointer;
-  transition: background .15s, color .15s, transform .15s;
 }
-.hotspot:hover { background: var(--blue); border-color: var(--blue); color: #fff; transform: scale(1.12); }
-/* чип-подсказка с названием зоны */
-.hotspot::after {
-  content: attr(data-name);
+.marker .beam {
   position: absolute;
-  bottom: calc(100% + 9px);
   left: 50%;
+  bottom: 50%;
+  width: 3px;
+  height: 190px;
   transform: translateX(-50%);
-  background: var(--ink);
-  color: var(--paper);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .04em;
-  padding: 3px 8px;
-  white-space: nowrap;
+  background: linear-gradient(to top, var(--red), rgba(178, 58, 46, 0));
+  mix-blend-mode: multiply;
   opacity: 0;
-  transition: opacity .15s;
+  transition: opacity .3s;
   pointer-events: none;
 }
-.hotspot:hover::after,
-.hotspot:focus-visible::after { opacity: 1; }
-.hotspot.active {
-  background: var(--red);
-  border-color: var(--red);
-  color: #fff;
-  box-shadow: 0 0 0 0 rgba(178, 58, 46, .5);
-  animation: zone-pulse 2.2s infinite;
+.marker .tag {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: calc(50% + 30px);
+  padding: 5px 10px;
+  background: var(--paper);
+  border: 1.5px solid var(--red);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .05em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .2s;
+  pointer-events: none;
 }
-@keyframes zone-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(178, 58, 46, .45); }
-  70%  { box-shadow: 0 0 0 12px rgba(178, 58, 46, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(178, 58, 46, 0); }
+/* линия-лидер от точки к подписи */
+.marker .tag::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 34px;
+  height: 1.5px;
+  background: var(--red);
+}
+.marker--left .tag { left: auto; right: calc(50% + 30px); }
+.marker--left .tag::before { right: auto; left: 100%; }
+.marker:hover .tag,
+.marker:focus-visible .tag,
+.marker.active .tag { opacity: 1; }
+.marker:hover .beam,
+.marker.active .beam { opacity: .75; animation: beam-pulse 1.8s ease-in-out infinite; }
+.marker.active .tag { border-color: var(--red); box-shadow: 2px 2px 0 rgba(178, 58, 46, .25); }
+@keyframes beam-pulse {
+  0%, 100% { opacity: .55; }
+  50%      { opacity: .9; }
 }
 
 /* ---------- момент: лазерное сканирование объекта ---------- */
@@ -451,18 +466,26 @@ main { padding-top: 36px; }
   86%  { opacity: 1; }
   100% { top: 74%; opacity: 0; }
 }
-/* до фиксации выноски скрыты, луч их «проявляет» */
-.draft-frame.scanning .hotspot {
+/* до фиксации зоны скрыты, луч их «проявляет» подписями */
+.draft-frame.scanning .marker .tag {
   opacity: 0;
-  transform: scale(1.45);
-  pointer-events: none;
   transition: none;
 }
-.draft-frame.scanning .hotspot.hot-in {
-  animation: hot-fix .34s cubic-bezier(.2, 1.4, .4, 1) both;
+.draft-frame.scanning .marker.hot-in .tag {
+  animation: hot-flash 1.4s ease-out both;
+}
+@keyframes hot-flash {
+  0%   { opacity: 0; transform: translateY(6px); }
+  22%  { opacity: 1; transform: none; }
+  78%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+.draft-frame.scanning .marker.hot-in .beam {
+  opacity: .6;
+  transition: opacity .3s;
 }
 @keyframes hot-fix {
-  from { opacity: 0; transform: scale(1.5); }
+  from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: none; }
 }
 .draft-frame.scanning .draft-note { color: var(--blue); font-family: var(--mono); letter-spacing: .06em; }
@@ -482,7 +505,7 @@ main { padding-top: 36px; }
   position: relative;
   z-index: 3;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 6px;
   padding: 10px;
   border-top: 1px solid var(--ink);
@@ -744,9 +767,13 @@ main { padding-top: 36px; }
   .title-actions { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 36px; }
   .inscription { display: block; overflow-x: auto; }
   .explication { grid-template-columns: 1fr 1fr; }
+  .zone-row:last-child { grid-column: 1 / -1; }
+  .marker { width: 76px; height: 76px; margin: -38px 0 0 -38px; }
+  .marker .beam { height: 150px; }
+  .marker .tag { display: none; }
   .draft-frame { min-height: 420px; }
   #building { min-height: 340px; }
-  .hotspot { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
+  .marker .tag { left: calc(50% + 24px); }
   .scenario-foot { flex-direction: column; align-items: stretch; }
   .scenario-foot .btn { width: 100%; }
   .smeta-table { display: block; overflow-x: auto; font-size: 12.5px; }
@@ -760,9 +787,9 @@ main { padding-top: 36px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .stamp-enter { animation: none; }
-  .hotspot.active { animation: none; }
+  .marker .beam { animation: none; }
   .jr.row-in { animation: none; }
-  .btn, .hotspot, .zone-row { transition: none; }
+  .btn, .marker, .zone-row { transition: none; }
   #building { --autorotate-duration: 0s; }
   .scan-beam { display: none !important; }
   .journal-bar::after { animation: none; }
