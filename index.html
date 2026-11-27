@@ -3,53 +3,271 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Интерактивное резюме Ярослава — цифровая лаборатория AI для строительной организации." />
-  <title>Ярослав — Digital AI Lab</title>
+  <meta name="description" content="Резюме в виде комплекта проектной документации: Ярослав Кукар — автоматизация и внедрение ИИ в строительной экспертизе. Отклик на вакансию РУП «Главгосстройэкспертиза»." />
+  <title>Кукар Ярослав — автоматизация и внедрение ИИ · Комплект КУ-ИИ-2026</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="assets/vendor/model-viewer.min.js"></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#top"><span class="brand-mark">Y</span><span>Yaroslav / AI Lab</span></a>
-    <nav aria-label="Основная навигация"><a href="#lab">Лаборатория</a><a href="#profile">Профиль</a><a href="#contact">Контакт</a></nav>
-    <a class="top-link" href="https://github.com/Kerarty" target="_blank" rel="noreferrer">GitHub ↗</a>
+    <p class="topbar-brand">КУ-ИИ-2026 <span>·</span> отклик на вакансию</p>
+    <nav aria-label="Навигация по комплекту">
+      <a href="#object">Объект</a>
+      <a href="#smeta">Смета</a>
+      <a href="#note">Записка</a>
+      <a href="#sign">Согласование</a>
+    </nav>
+    <a class="topbar-github" href="https://github.com/Kerarty" target="_blank" rel="noreferrer">GitHub</a>
   </header>
 
-  <main id="top">
-    <section class="hero section-shell">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> DIGITAL CONSTRUCTION / 2026</p>
-        <h1>Процессы.<br /><em>Не инструменты.</em></h1>
-        <p class="hero-lead">Интерактивное резюме о том, как игровое мышление и AI могут сделать строительную организацию прозрачнее, быстрее и понятнее.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#lab">Открыть лабораторию <span>↓</span></a><a class="text-link" href="#profile">Кто я →</a></div>
-        <div class="hero-note"><span>01</span><span>Нажмите на здание, чтобы увидеть сценарии автоматизации отделов</span></div>
-      </div>
-      <div class="hero-aside"><div class="signal-card"><span>LAB STATUS</span><strong>Concept ready</strong><i></i><small>Демонстрационный прототип<br />без подключения к данным предприятия</small></div><div class="coord">53°54' N<br />27°34' E</div></div>
-    </section>
-
-    <section id="lab" class="lab-section section-shell">
-      <div class="section-heading"><div><p class="eyebrow">02 / SYSTEM MAP</p><h2>Цифровая лаборатория</h2></div><p>Кликните по зоне объекта — справа появится сценарий, который можно показать работодателю.</p></div>
-      <div class="lab-grid">
-        <div class="building-wrap" aria-label="Интерактивная 3D-модель строительного объекта">
-          <div class="building-label label-top">HQ / 05 · 3D LAB</div>
-          <div id="building-canvas" class="building-canvas" role="img" aria-label="3D-модель цифровой лаборатории. Используйте кнопки зон ниже."></div>
-          <div class="building-legend"><span><i class="legend-dot"></i> зона активна</span><span>перетащите, чтобы осмотреть</span></div><div class="zone-controls" aria-label="Зоны объекта"><button class="zone-control" data-zone="document">Администрация <span>документы</span></button><button class="zone-control" data-zone="knowledge">Проектный отдел <span>техдокументация</span></button><button class="zone-control" data-zone="estimate">Склад <span>материалы</span></button><button class="zone-control" data-zone="project">Руководство и закупки <span>отчётность</span></button></div>
+  <main>
+    <!-- Лист 1. Титульный -->
+    <section class="sheet sheet-title" id="title" aria-labelledby="title-h">
+      <div class="doc-frame">
+        <div class="stamp stamp-enter" role="img" aria-label="Штамп: к рассмотрению">
+          <b>К&nbsp;РАССМОТРЕНИЮ</b>
+          <span>экспертиза кандидата<br />Минск · 2026</span>
         </div>
-        <aside class="module-panel" aria-live="polite">
-          <div class="panel-kicker"><span id="module-code">01 / DOCUMENT AI</span><span class="panel-live">● LIVE SCENARIO</span></div>
-          <h3 id="module-title">Документы без ручного поиска</h3><p id="module-desc">Система превращает технический PDF в понятную карту требований, источников и следующих действий.</p>
-          <div class="demo-window"><div class="window-bar"><span></span><span></span><span></span><b id="window-label">technical_requirements.pdf</b></div><div id="demo-content" class="demo-content"></div></div>
-          <div class="module-footer"><div><span class="muted">ПОКАЗЫВАЕТ</span><strong id="module-result">структуру документа</strong></div><button class="button button-dark" id="run-demo">Запустить сценарий <span>→</span></button></div>
-        </aside>
+
+        <p class="doc-kicker">Комплект проектно-сметного кандидата · шифр КУ-ИИ-2026</p>
+        <h1 id="title-h">Кукар Ярослав</h1>
+        <p class="title-role">Специалист по автоматизации и внедрению ИИ <span>с опытом в строительстве</span></p>
+        <p class="title-lead">Резюме свёрстано как документация: объект экспертизы можно открыть и покрутить, опыт приведён к расценкам вакансии, каждое число в смете проверяется по открытому коду.</p>
+        <div class="title-actions">
+          <a class="btn" href="#object">Открыть объект экспертизы</a>
+          <a class="link-plain" href="https://t.me/Kerarty" target="_blank" rel="noreferrer">Telegram @Kerarty</a>
+        </div>
+
+        <table class="inscription" aria-label="Основная надпись титульного листа">
+          <tbody>
+            <tr>
+              <th scope="row">Разработал</th>
+              <td>Кукар Ярослав</td>
+              <td class="insc-sign">КУКАР</td>
+              <td class="insc-date">28.11.2026</td>
+            </tr>
+            <tr>
+              <th scope="row">Проверил</th>
+              <td>GitHub: 37 открытых репозиториев</td>
+              <td class="insc-sign">—</td>
+              <td class="insc-date">—</td>
+            </tr>
+            <tr>
+              <th scope="row">Согласование</th>
+              <td>Telegram @Kerarty · телефон на собеседовании</td>
+              <td class="insc-sign">—</td>
+              <td class="insc-date">—</td>
+            </tr>
+          </tbody>
+        </table>
+        <table class="inscription inscription-grid" aria-label="Реквизиты комплекта">
+          <tbody>
+            <tr>
+              <td><span>Стадия</span><b>ОТКЛИК</b></td>
+              <td><span>Заказчик</span><b>РУП «Главгосстройэкспертиза»</b></td>
+              <td><span>Листов</span><b>5</b></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+      <footer class="sheet-tail"><span>КУ-ИИ-2026</span><span>Лист 1 из 5 · Титульный</span><span>Шрифты PT · ParaType</span></footer>
     </section>
 
-    <section class="modules section-shell"><div class="section-heading"><div><p class="eyebrow">03 / MODULES</p><h2>Четыре точки приложения</h2></div><p>Не обещание автоматизации нормативов. Демонстрация того, как можно думать о данных и процессах.</p></div><div class="module-cards" id="module-cards"></div></section>
+    <!-- Лист 2. Объект экспертизы -->
+    <section class="sheet" id="object" aria-labelledby="object-h">
+      <div class="doc-frame">
+        <div class="sheet-head">
+          <h2 id="object-h">Графическая часть. Объект экспертизы</h2>
+          <p>Административное здание в центре чертежа вращается. Метки на модели и экспликация ниже открывают сценарий автоматизации отдела.</p>
+        </div>
+        <div class="object-grid">
+          <figure class="draft-frame">
+            <figcaption class="draft-label">СХЕМА М-02 · АВТОМАТИЗАЦИЯ · М 1:100</figcaption>
+            <model-viewer
+              id="building"
+              src="assets/models/building.glb"
+              alt="Интерактивная 3D-модель административного здания. Зоны автоматизации отмечены кнопками-выносками с номерами."
+              camera-controls
+              auto-rotate
+              rotation-per-second="14deg"
+              camera-orbit="30deg 74deg auto"
+              field-of-view="35deg"
+              min-camera-orbit="auto 45deg auto"
+              max-camera-orbit="auto 100deg auto"
+              shadow-intensity="1"
+              shadow-softness="0.7"
+              exposure="1"
+              environment-image="neutral"
+              interaction-prompt="none"
+              ar-status="not-presenting">
+              <button class="hotspot" slot="hotspot-document" data-zone="document" data-position="-0.5m 0.18m 0.63m" aria-label="Зона 1 — приёмка проектной документации">01</button>
+              <button class="hotspot" slot="hotspot-estimate" data-zone="estimate" data-position="0.45m 0.62m 0.63m" aria-label="Зона 2 — отдел экспертизы смет">02</button>
+              <button class="hotspot" slot="hotspot-knowledge" data-zone="knowledge" data-position="1.05m 1m 0m" aria-label="Зона 3 — нормоконтроль и база ТНПА">03</button>
+              <button class="hotspot" slot="hotspot-project" data-zone="project" data-position="-0.25m 1.72m 0m" aria-label="Зона 4 — совещания и заключения">04</button>
+            </model-viewer>
+            <p class="draft-note">Зону можно выбрать и без 3D — в экспликации. Здание: клик и вращение.</p>
+            <div class="explication" role="group" aria-label="Экспликация зон объекта">
+              <button class="zone-row" data-zone="document"><b>01</b><span>Приёмка ПСД<i>документооборот</i></span></button>
+              <button class="zone-row" data-zone="estimate"><b>02</b><span>Отдел смет<i>сводные расчёты XLSX</i></span></button>
+              <button class="zone-row" data-zone="knowledge"><b>03</b><span>Нормоконтроль<i>база ТНПА и регламенты</i></span></button>
+              <button class="zone-row" data-zone="project"><b>04</b><span>Совещания<i>протоколы и заключения</i></span></button>
+            </div>
+          </figure>
+          <aside class="scenario" aria-live="polite">
+            <p class="scenario-kicker"><span id="scenario-code">ВЕДОМОСТЬ АВТОМАТИЗАЦИИ · ЗОНА 01</span></p>
+            <h3 id="scenario-title">Приёмка ПСД без ручной сверки</h3>
+            <p id="scenario-desc">LLM-агент раскладывает том проекта и сверяет комплектность с регламентом приёмки.</p>
+            <div class="journal">
+              <p class="journal-bar" id="journal-file">том_01_архитектура.pdf</p>
+              <dl id="journal-rows">
+                <div class="jr"><dt>Разделы распознаны (PyPDF2 + LLM)</dt><dd>12 из 12</dd></div>
+                <div class="jr"><dt>Замечания по комплектности</dt><dd>3</dd></div>
+                <div class="jr"><dt>Проект акта приёмки</dt><dd>готов</dd></div>
+              </dl>
+            </div>
+            <div class="scenario-foot">
+              <p><span>Результат внедрения</span><strong id="scenario-result">замечания сведены в акт</strong></p>
+              <button class="btn" id="run-scenario">Прогнать сценарий</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <footer class="sheet-tail"><span>КУ-ИИ-2026</span><span>Лист 2 из 5 · Объект экспертизы</span><span>Модель: Kenney, CC0</span></footer>
+    </section>
 
-    <section id="profile" class="profile section-shell"><div class="profile-intro"><p class="eyebrow">04 / PROFILE</p><h2>Игровое мышление<br />для серьёзных систем.</h2><p>Ярослав — геймдизайнер, который проектирует не только механики, но и целостные системы: от сценария и интерфейса до понятного результата для пользователя.</p><a class="text-link" href="https://github.com/Kerarty" target="_blank" rel="noreferrer">Смотреть проекты на GitHub ↗</a></div><div class="proof-list"><article><span>01</span><div><h3>Системное мышление</h3><p>Связываю пользовательский сценарий, данные и результат в одну работающую петлю.</p></div></article><article><span>02</span><div><h3>Интерактивные прототипы</h3><p>cv-belatra, playable ads и веб-проекты — опыт объяснять сложное через действие.</p></div></article><article><span>03</span><div><h3>Быстрый цикл проверки</h3><p>Собираю гипотезу, даю её попробовать и улучшаю по реальному поведению пользователя.</p></div></article></div></section>
+    <!-- Лист 3. Локальная смета -->
+    <section class="sheet" id="smeta" aria-labelledby="smeta-h">
+      <div class="doc-frame">
+        <div class="sheet-head">
+          <h2 id="smeta-h">Локальная смета № 1. Опыт, приведённый к расценкам</h2>
+          <p>Расценки — разделы «Обязанности» и «Будет плюсом» вакансии. Количества проверяются по ссылкам на открытый код.</p>
+        </div>
+        <table class="smeta-table">
+          <thead>
+            <tr><th scope="col">№ п/п</th><th scope="col">Наименование работ и затрат</th><th scope="col">Ед. изм.</th><th scope="col">Кол-во</th><th scope="col">Основание, доказательство</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Автоматизация процессов с ИИ: конструктор workflow «вебхуки → ИИ-агент → SQL → WMS → Telegram» с прогоном сценария</td>
+              <td>кейс</td><td>1</td>
+              <td><a href="https://github.com/Kerarty/cv-plastontim" target="_blank" rel="noreferrer">cv-plastontim</a></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Сбор и документирование требований по нечётким вводным: интервью → реестр → SRS → приёмка поставки</td>
+              <td>кейс</td><td>1</td>
+              <td><a href="https://github.com/Kerarty/cv-belgazprombank" target="_blank" rel="noreferrer">cv-belgazprombank</a></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Базы данных: SQL-консоль и Swagger-контракт в дашборде отдела; курсовой проект на MySQL с DAO-слоем</td>
+              <td>кейс</td><td>2</td>
+              <td><a href="https://github.com/Kerarty/cv-mark-formelle" target="_blank" rel="noreferrer">cv-mark-formelle</a></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Python: REST-клиент мониторинга HSM-датчиков, интеграция внешнего API</td>
+              <td>проект</td><td>1</td>
+              <td><a href="https://github.com/Kerarty/hsm-qa-scripts" target="_blank" rel="noreferrer">hsm-qa-scripts</a></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>ИИ-агенты: агент собирает досье на кандидата прямо на странице резюме</td>
+              <td>кейс</td><td>1</td>
+              <td><a href="https://github.com/Kerarty/cv-zhuk" target="_blank" rel="noreferrer">cv-zhuk</a></td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>HTML, CSS, JS: playable-реклама — игра в одном файле 472 КБ; SDK с адаптерами под 13 рекламных сетей</td>
+              <td>проект</td><td>2</td>
+              <td><a href="https://github.com/Kerarty/playble-ads" target="_blank" rel="noreferrer">playble-ads</a> · <a href="https://github.com/Kerarty/playable-ad-mob-rush" target="_blank" rel="noreferrer">playable-ad-mob-rush</a></td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Языки программирования: Unity 6 (C#) — головоломка о времени с 26 автотестами; Java — учебные лабораторные</td>
+              <td>проект</td><td>2</td>
+              <td><a href="https://github.com/Kerarty/echoloop-playble" target="_blank" rel="noreferrer">echoloop-playble</a></td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Git и CI/CD: 37 репозиториев, GitHub Actions, автодеплой Pages этого комплекта</td>
+              <td>реп.</td><td>37</td>
+              <td><a href="https://github.com/Kerarty" target="_blank" rel="noreferrer">github.com/Kerarty</a></td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>Объяснение сложного простым языком: интерактивные отклики, где нетехнический заказчик сам проходит сценарий</td>
+              <td>шт.</td><td>12</td>
+              <td><a href="https://github.com/Kerarty" target="_blank" rel="noreferrer">профиль GitHub</a></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="3">Итого по смете</td><td colspan="2">расценки вакансии закрыты позициями 1–9</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <footer class="sheet-tail"><span>КУ-ИИ-2026</span><span>Лист 3 из 5 · Смета опыта</span><span>Основание: открытый код</span></footer>
+    </section>
 
-    <section id="contact" class="contact section-shell"><div><p class="eyebrow">05 / NEXT STEP</p><h2>Покажу не презентацию.<br /><em>Покажу сценарий.</em></h2></div><a class="contact-button" href="https://github.com/Kerarty" target="_blank" rel="noreferrer"><span>Открыть исходники</span><strong>↗</strong></a></section>
+    <!-- Лист 4. Пояснительная записка -->
+    <section class="sheet" id="note" aria-labelledby="note-h">
+      <div class="doc-frame">
+        <div class="sheet-head">
+          <h2 id="note-h">Пояснительная записка</h2>
+        </div>
+        <div class="note-grid">
+          <div class="note-text">
+            <p>Я геймдизайнер, который проектирует не механики, а процессы: где сценарий застревает, где данные не доходят до решения, где человек делает вручную то, что должна делать система. Это то же самое, что «изучать работу отделов и находить слабые места» — только прикладной инструмент у меня не чертёж, а работающий прототип.</p>
+            <p>Для этой вакансии я собрал комплект вместо презентации: здание выше — объект, смета — доказательная, сценарии автоматизации — про документацию, сметы и регламенты, с которыми работает экспертиза. Каждый прототип я сдавал под конкретную предметную область и проверял на реальном пользователе.</p>
+            <p>Ограничения LLM знаю не понаслышке: в своих кейсах показываю источник ответа, отделяю черновик агента от решения человека и не отправляю внутренние документы во внешние сервисы без разграничения доступа.</p>
+          </div>
+          <ol class="appendix" aria-label="Приложения к записке">
+            <li><b>А.</b><span>SDK playable-рекламы: TypeScript, 13 адаптеров сетей — учу объяснять продукт одним касанием.</span></li>
+            <li><b>Б.</b><span>echoloop: Unity 6 + URP, петля времени, 26 автотестов — дисциплина сдачи фич.</span></li>
+            <li><b>В.</b><span>Резюме-микросервис: FastAPI + SQL-консоль + Swagger — контроль данных по-инженерному.</span></li>
+            <li><b>Г.</b><span>Этот комплект: репозиторий с историей коммитов — процесс сборки проверяется целиком.</span></li>
+          </ol>
+        </div>
+      </div>
+      <footer class="sheet-tail"><span>КУ-ИИ-2026</span><span>Лист 4 из 5 · Записка</span><span>Приложения А–Г</span></footer>
+    </section>
+
+    <!-- Лист 5. Согласование -->
+    <section class="sheet" id="sign" aria-labelledby="sign-h">
+      <div class="doc-frame sign-frame">
+        <div class="sign-left">
+          <h2 id="sign-h">Лист согласования</h2>
+          <p class="sign-note">Комплект готов к рассмотрению. Вопросы по любому листу — на собеседовании или в Telegram: отвечаю быстро, показываю код.</p>
+          <div class="sign-actions">
+            <a class="btn btn-ink" href="https://t.me/Kerarty" target="_blank" rel="noreferrer">Написать в Telegram</a>
+            <a class="link-plain" href="https://github.com/Kerarty" target="_blank" rel="noreferrer">Открыть GitHub</a>
+          </div>
+          <p class="signature"><span>Разработал</span><b>Кукар Ярослав</b><i>подпись</i><time>28.11.2026</time></p>
+        </div>
+        <div class="seal" role="img" aria-label="Круглая печать: автоматизация и внедрение ИИ, Кукар Ярослав, Минск">
+          <svg viewBox="0 0 160 160" width="160" height="160" aria-hidden="true">
+            <defs><path id="seal-top" d="M 80 80 m -56 0 a 56 56 0 1 1 112 0 a 56 56 0 1 1 -112 0" /></defs>
+            <circle cx="80" cy="80" r="76" fill="none" stroke="currentColor" stroke-width="3" />
+            <circle cx="80" cy="80" r="46" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <text font-size="11.5" letter-spacing="2"><textPath href="#seal-top" startOffset="12%">АВТОМАТИЗАЦИЯ И ВНЕДРЕНИЕ ИИ ·</textPath></text>
+            <text x="80" y="72" text-anchor="middle" font-size="13" letter-spacing="1">КУКАР Я.</text>
+            <text x="80" y="90" text-anchor="middle" font-size="10" letter-spacing="1">МИНСК</text>
+            <text x="80" y="106" text-anchor="middle" font-size="9" letter-spacing="1.5">КУ-ИИ-2026</text>
+          </svg>
+        </div>
+      </div>
+      <footer class="sheet-tail"><span>КУ-ИИ-2026</span><span>Лист 5 из 5 · Согласование</span><span>Комплектность: полная</span></footer>
+    </section>
   </main>
-  <footer class="footer section-shell"><span>YAROSLAV / DIGITAL AI LAB</span><span>Концепт подготовлен для демонстрации подхода</span><span>© 2026</span></footer>
-  <script src="app.js"></script>
+
+  <footer class="colophon">
+    <span>Комплект КУ-ИИ-2026 · 5 листов</span>
+    <span>3D-модель: Kenney «Large Building», CC0 (poly.pizza) · Шрифты PT, ParaType</span>
+    <span>HTML + CSS + JS без фреймворков, коммит за коммитом</span>
+  </footer>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
