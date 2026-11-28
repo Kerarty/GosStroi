@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Кукар Ярослав — резюме (PDF)</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <style>
+    /* печатная версия комплекта: А4, одна страница */
+    @page { size: A4; margin: 0; }
+    :root {
+      --ink: #1f2422; --paper: #ffffff; --blue: #2e5a9c;
+      --red: #b23a2e; --pencil: #6e7368; --line: #c9c6b8;
+      --serif: "PT Serif", Georgia, serif;
+      --sans: "PT Sans", "Segoe UI", sans-serif;
+      --mono: "PT Mono", "Courier New", monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #fff; }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 11mm 13mm 9mm;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      line-height: 1.38;
+      display: flex;
+      flex-direction: column;
+    }
+    .head { display: flex; gap: 9mm; align-items: flex-start; }
+    .photo {
+      width: 34mm; height: 42mm; object-fit: cover;
+      border: 1px solid var(--ink);
+    }
+    .who { flex: 1; }
+    .kicker { margin: 0 0 4mm; font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+    h1 { margin: 0 0 1.5mm; font-family: var(--serif); font-size: 26px; line-height: 1; letter-spacing: -.01em; }
+    .role { margin: 0 0 3.5mm; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: 12.5px; }
+    .role span { display: block; margin-top: 1.5mm; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--pencil); font-size: 11px; }
+    .contacts { border: 1px solid var(--ink); font-family: var(--mono); font-size: 9.5px; width: 100%; border-collapse: collapse; margin-bottom: 4mm; }
+    .contacts td { border: 1px solid var(--ink); padding: 2.2mm 3mm; }
+    .contacts td:first-child { width: 30mm; background: #ecead9; font-weight: 700; }
+    h2 { font-family: var(--serif); font-size: 13.5px; margin: 3.5mm 0 2mm; padding-bottom: 1.2mm; border-bottom: 1px solid var(--ink); }
+    p { margin: 0 0 2mm; }
+    .job { margin: 0 0 2mm; }
+    .job b { color: var(--ink); }
+    .job span { color: var(--pencil); }
+    ul { margin: 0; padding: 0; list-style: none; }
+    .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 7mm; }
+    .skills li { padding-left: 5mm; position: relative; }
+    .skills li::before { content: "—"; position: absolute; left: 0; color: var(--blue); font-family: var(--mono); }
+    .proofs li { margin: 0 0 1.4mm; padding-left: 5mm; position: relative; }
+    .proofs li::before { content: counter(list-item, upper-alpha) "."; position: absolute; left: 0; color: var(--blue); font-family: var(--mono); }
+    .proofs a { color: var(--blue); text-decoration: none; border-bottom: 1px solid var(--blue); }
+    .foot {
+      margin-top: auto;
+      padding-top: 3mm;
+      border-top: 1px solid var(--ink);
+      display: flex; justify-content: space-between;
+      font-family: var(--mono); font-size: 8.5px; color: var(--pencil); letter-spacing: .05em;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="head">
+      <img class="photo" src="assets/avatar.png" alt="Фото: Кукар Ярослав" />
+      <div class="who">
+        <p class="kicker">Резюме · комплект КУ-ИИ-2026 · для РУП «Главгосстройэкспертиза»</p>
+        <h1>Кукар Ярослав</h1>
+        <p class="role">Специалист по автоматизации и внедрению ИИ<span>с опытом в строительной документации: чертежи, сметы, регламенты</span></p>
+      </div>
+    </div>
+
+    <table class="contacts">
+      <tr><td>Телефон</td><td><a href="tel:+375447838489">+375 44 783-84-89</a></td><td>Почта</td><td><a href="mailto:kukar.yar@gmail.com">kukar.yar@gmail.com</a></td></tr>
+      <tr><td>Telegram</td><td>t.me/Kerarty</td><td>GitHub</td><td>github.com/Kerarty · 37 репозиториев</td></tr>
+      <tr><td>Комплект</td><td colspan="3">kerarty.github.io/GosStroi — интерактивное резюме: генплан предприятия, смета опыта, сценарии автоматизации</td></tr>
+    </table>
+
+    <h2>Профиль</h2>
+    <p>Проектирую процессы: где сценарий застревает, где данные не доходят до решения, где человек делает вручную то, что должна делать система. Изменение показываю работающим прототипом. Ограничения LLM знаю на практике: ответ — с источником, черновик агента отделён от решения человека, внутренние документы не уходят во внешние сервисы без разграничения доступа.</p>
+
+    <h2>Опыт</h2>
+    <p class="job"><b>МЭТЗ им. В. И. Козлова</b> <span>— инженер-конструктор, 6 месяцев:</span> чтение и выпуск конструкторской документации по ЕСКД — чертежи, спецификации, регламенты предприятия.</p>
+    <p class="job"><b>Открытые проекты (GitHub)</b> <span>— 37 репозиториев: интерактивные кейсы под конкретные вакансии, playable-реклама, игры на Unity 6 с автотестами. Каждый сдавался под предметную область и проверялся на реальном пользователе.</span></p>
+
+    <h2>Навыки — к расценкам вакансии</h2>
+    <ul class="skills">
+      <li>Автоматизация процессов с ИИ: workflow «вебхуки → ИИ-агент → SQL → WMS → Telegram»</li>
+      <li>Сбор и документирование требований: интервью → реестр → SRS → приёмка</li>
+      <li>Базы данных: SQL, Swagger-контракт, MySQL (курсовой проект с DAO-слоем)</li>
+      <li>Python: pandas, openpyxl, python-docx, PyPDF2 — обработка xlsx, doc, pdf</li>
+      <li>ИИ-агенты, ограничения LLM: галлюцинации, приватность, стоимость токенов</li>
+      <li>Локальные LLM-стеки: Open WebUI, LangFlow, llama.cpp — без внешних API</li>
+      <li>HTML, CSS, JS — интерактивные сценарии без фреймворков</li>
+      <li>C# / Unity 6 — проект с 26 автотестами; Java — базово</li>
+      <li>Git, CI/CD: GitHub Actions, автодеплой GitHub Pages</li>
+      <li>Linux: среда разработки и CI-runner (Ubuntu)</li>
+      <li>Интеграции внешних API: REST-клиент мониторинга HSM</li>
+      <li>Обучение и объяснение сложного простым языком</li>
+    </ul>
+
+    <h2>Доказательная база — открытый код</h2>
+    <ul class="proofs">
+      <li>Автоматизация бизнес-процессов с ИИ (workflow-конструктор) — <a href="https://github.com/Kerarty/cv-plastontim">github.com/Kerarty/cv-plastontim</a></li>
+      <li>Сбор требований: интервью → реестр → SRS → приёмка — <a href="https://github.com/Kerarty/cv-belgazprombank">github.com/Kerarty/cv-belgazprombank</a></li>
+      <li>SQL-консоль + Swagger + FastAPI-дашборд отдела — <a href="https://github.com/Kerarty/cv-mark-formelle">github.com/Kerarty/cv-mark-formelle</a></li>
+      <li>Python REST-клиент мониторинга HSM — <a href="https://github.com/Kerarty/hsm-qa-scripts">github.com/Kerarty/hsm-qa-scripts</a></li>
+      <li>SDK playable-рекламы, 13 адаптеров сетей — <a href="https://github.com/Kerarty/playble-ads">github.com/Kerarty/playble-ads</a></li>
+    </ul>
+
+    <div class="foot">
+      <span>КУ-ИИ-2026 · лист согласован с интерактивной версией</span>
+      <span>HTML + CSS + JS без фреймворков · kerarty.github.io/GosStroi</span>
+    </div>
+  </div>
+</body>
+</html>

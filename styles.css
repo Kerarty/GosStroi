@@ -136,6 +136,7 @@ main { padding-top: 36px; }
 
 .btn {
   display: inline-block;
+  white-space: nowrap;
   padding: 12px 20px;
   border: 1.5px solid var(--ink);
   background: transparent;
@@ -277,9 +278,9 @@ main { padding-top: 36px; }
   color: var(--blue);
   border-color: var(--blue);
   transform: rotate(5deg);
-  top: 128px;
-  right: 40px;
-  padding: 9px 14px;
+  top: 78px;
+  right: 44px;
+  padding: 8px 13px;
 }
 .stamp-blue b { font-size: 12.5px; }
 .stamp-blue span { font-size: 8.5px; }
@@ -643,7 +644,9 @@ main { padding-top: 36px; }
   letter-spacing: .05em;
   color: var(--pencil);
 }
-.signature b { color: var(--ink); font-size: 13px; }
+.signature b { color: var(--ink); font-size: 13px; white-space: nowrap; }
+.signature b a { color: var(--blue); border-bottom: 1px solid var(--blue); }
+.signature b a:hover { color: var(--red); border-color: var(--red); }
 .signature i { border-top: 1px dotted var(--pencil); min-width: 90px; text-align: center; font-style: normal; padding-top: 3px; }
 
 .seal {
